@@ -1,0 +1,201 @@
+{
+  "description": "ChatKit ListView Widget Patterns",
+  "patterns": [
+    {
+      "name": "Basic List",
+      "description": "Simple list of items",
+      "widget": {
+        "type": "ListView",
+        "children": [
+          {
+            "type": "ListViewItem",
+            "children": [
+              { "type": "Text", "value": "Item 1" }
+            ]
+          },
+          {
+            "type": "ListViewItem",
+            "children": [
+              { "type": "Text", "value": "Item 2" }
+            ]
+          },
+          {
+            "type": "ListViewItem",
+            "children": [
+              { "type": "Text", "value": "Item 3" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Clickable List",
+      "description": "List with clickable items",
+      "widget": {
+        "type": "ListView",
+        "children": [
+          {
+            "type": "ListViewItem",
+            "children": [
+              { "type": "Icon", "name": "document" },
+              { "type": "Text", "value": "Report.pdf" }
+            ],
+            "onClickAction": { "type": "open_file", "payload": { "id": "1" } },
+            "gap": 8
+          },
+          {
+            "type": "ListViewItem",
+            "children": [
+              { "type": "Icon", "name": "image" },
+              { "type": "Text", "value": "Photo.jpg" }
+            ],
+            "onClickAction": { "type": "open_file", "payload": { "id": "2" } },
+            "gap": 8
+          }
+        ]
+      }
+    },
+    {
+      "name": "List with Status",
+      "description": "List showing status footer",
+      "widget": {
+        "type": "ListView",
+        "children": [
+          {
+            "type": "ListViewItem",
+            "children": [
+              { "type": "Text", "value": "Task 1" },
+              { "type": "Spacer" },
+              { "type": "Badge", "label": "Done", "color": "success" }
+            ],
+            "align": "center"
+          },
+          {
+            "type": "ListViewItem",
+            "children": [
+              { "type": "Text", "value": "Task 2" },
+              { "type": "Spacer" },
+              { "type": "Badge", "label": "In Progress", "color": "warning" }
+            ],
+            "align": "center"
+          }
+        ],
+        "status": { "text": "2 items" }
+      }
+    },
+    {
+      "name": "Contact List",
+      "description": "List of contacts with avatars",
+      "widget": {
+        "type": "ListView",
+        "children": [
+          {
+            "type": "ListViewItem",
+            "children": [
+              { "type": "Image", "src": "avatar1.jpg", "size": 40, "radius": "full" },
+              {
+                "type": "Col",
+                "children": [
+                  { "type": "Text", "value": "Alice Smith", "weight": "medium" },
+                  { "type": "Caption", "value": "alice@example.com" }
+                ],
+                "gap": 2
+              },
+              { "type": "Spacer" },
+              { "type": "Icon", "name": "chevron-right", "color": "secondary" }
+            ],
+            "gap": 12,
+            "align": "center",
+            "onClickAction": { "type": "open_contact", "payload": { "id": "1" } }
+          },
+          {
+            "type": "ListViewItem",
+            "children": [
+              { "type": "Image", "src": "avatar2.jpg", "size": 40, "radius": "full" },
+              {
+                "type": "Col",
+                "children": [
+                  { "type": "Text", "value": "Bob Johnson", "weight": "medium" },
+                  { "type": "Caption", "value": "bob@example.com" }
+                ],
+                "gap": 2
+              },
+              { "type": "Spacer" },
+              { "type": "Icon", "name": "chevron-right", "color": "secondary" }
+            ],
+            "gap": 12,
+            "align": "center",
+            "onClickAction": { "type": "open_contact", "payload": { "id": "2" } }
+          }
+        ]
+      }
+    },
+    {
+      "name": "Menu List",
+      "description": "Navigation menu style list",
+      "widget": {
+        "type": "ListView",
+        "children": [
+          {
+            "type": "ListViewItem",
+            "children": [
+              { "type": "Icon", "name": "home" },
+              { "type": "Text", "value": "Home" }
+            ],
+            "gap": 12,
+            "onClickAction": { "type": "navigate", "payload": { "path": "/" } }
+          },
+          {
+            "type": "ListViewItem",
+            "children": [
+              { "type": "Icon", "name": "settings-cog" },
+              { "type": "Text", "value": "Settings" }
+            ],
+            "gap": 12,
+            "onClickAction": { "type": "navigate", "payload": { "path": "/settings" } }
+          },
+          {
+            "type": "ListViewItem",
+            "children": [
+              { "type": "Icon", "name": "help" },
+              { "type": "Text", "value": "Help" }
+            ],
+            "gap": 12,
+            "onClickAction": { "type": "navigate", "payload": { "path": "/help" } }
+          }
+        ]
+      }
+    },
+    {
+      "name": "Limited List",
+      "description": "List with item limit and load more",
+      "widget": {
+        "type": "ListView",
+        "children": [
+          {
+            "type": "ListViewItem",
+            "children": [{ "type": "Text", "value": "Result 1" }]
+          },
+          {
+            "type": "ListViewItem",
+            "children": [{ "type": "Text", "value": "Result 2" }]
+          },
+          {
+            "type": "ListViewItem",
+            "children": [{ "type": "Text", "value": "Result 3" }]
+          },
+          {
+            "type": "ListViewItem",
+            "children": [{ "type": "Text", "value": "Result 4" }]
+          },
+          {
+            "type": "ListViewItem",
+            "children": [{ "type": "Text", "value": "Result 5" }]
+          }
+        ],
+        "limit": 3,
+        "status": { "text": "Showing 3 of 5 results" }
+      }
+    }
+  ]
+}

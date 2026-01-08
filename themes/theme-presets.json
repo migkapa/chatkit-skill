@@ -1,0 +1,178 @@
+{
+  "description": "ChatKit Theme Presets",
+  "presets": {
+    "corporateLight": {
+      "name": "Corporate Light",
+      "description": "Professional light theme suitable for enterprise applications",
+      "theme": {
+        "colorScheme": "light",
+        "color": {
+          "accent": {
+            "primary": "#0066CC",
+            "level": 2
+          }
+        },
+        "radius": "md",
+        "density": "comfortable",
+        "typography": {
+          "fontFamily": "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+        }
+      }
+    },
+    "corporateDark": {
+      "name": "Corporate Dark",
+      "description": "Professional dark theme for enterprise applications",
+      "theme": {
+        "colorScheme": "dark",
+        "color": {
+          "accent": {
+            "primary": "#4D9FFF",
+            "level": 2
+          }
+        },
+        "radius": "md",
+        "density": "comfortable",
+        "typography": {
+          "fontFamily": "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+        }
+      }
+    },
+    "minimal": {
+      "name": "Minimal",
+      "description": "Clean, minimal theme with compact density",
+      "theme": {
+        "colorScheme": "light",
+        "radius": "sm",
+        "density": "compact"
+      }
+    },
+    "minimalDark": {
+      "name": "Minimal Dark",
+      "description": "Clean, minimal dark theme",
+      "theme": {
+        "colorScheme": "dark",
+        "radius": "sm",
+        "density": "compact"
+      }
+    },
+    "playful": {
+      "name": "Playful",
+      "description": "Fun, colorful theme for consumer applications",
+      "theme": {
+        "colorScheme": "light",
+        "color": {
+          "accent": {
+            "primary": "#FF6B6B",
+            "level": 3
+          }
+        },
+        "radius": "round",
+        "density": "comfortable"
+      }
+    },
+    "modern": {
+      "name": "Modern",
+      "description": "Contemporary theme with purple accent",
+      "theme": {
+        "colorScheme": "light",
+        "color": {
+          "accent": {
+            "primary": "#7C3AED",
+            "level": 2
+          }
+        },
+        "radius": "lg",
+        "density": "comfortable"
+      }
+    },
+    "modernDark": {
+      "name": "Modern Dark",
+      "description": "Contemporary dark theme with purple accent",
+      "theme": {
+        "colorScheme": "dark",
+        "color": {
+          "accent": {
+            "primary": "#A78BFA",
+            "level": 2
+          }
+        },
+        "radius": "lg",
+        "density": "comfortable"
+      }
+    },
+    "nature": {
+      "name": "Nature",
+      "description": "Calming green-based theme",
+      "theme": {
+        "colorScheme": "light",
+        "color": {
+          "accent": {
+            "primary": "#059669",
+            "level": 2
+          }
+        },
+        "radius": "md",
+        "density": "comfortable"
+      }
+    },
+    "sunset": {
+      "name": "Sunset",
+      "description": "Warm orange-based theme",
+      "theme": {
+        "colorScheme": "light",
+        "color": {
+          "accent": {
+            "primary": "#EA580C",
+            "level": 2
+          }
+        },
+        "radius": "md",
+        "density": "comfortable"
+      }
+    },
+    "midnight": {
+      "name": "Midnight",
+      "description": "Deep dark theme with blue accent",
+      "theme": {
+        "colorScheme": "dark",
+        "color": {
+          "accent": {
+            "primary": "#3B82F6",
+            "level": 3
+          }
+        },
+        "radius": "md",
+        "density": "comfortable"
+      }
+    }
+  },
+  "colorOptions": {
+    "description": "Common accent colors for quick reference",
+    "colors": {
+      "blue": "#0066CC",
+      "lightBlue": "#4D9FFF",
+      "purple": "#7C3AED",
+      "lightPurple": "#A78BFA",
+      "green": "#059669",
+      "teal": "#0D9488",
+      "orange": "#EA580C",
+      "red": "#DC2626",
+      "pink": "#EC4899",
+      "coral": "#FF6B6B",
+      "indigo": "#4F46E5",
+      "slate": "#475569"
+    }
+  },
+  "radiusOptions": {
+    "description": "Available border radius options",
+    "options": ["none", "sm", "md", "lg", "round"]
+  },
+  "densityOptions": {
+    "description": "Available density options",
+    "options": ["compact", "comfortable"]
+  },
+  "usageExamples": {
+    "react": "const { control } = useChatKit({\n  theme: presets.corporateLight.theme,\n  api: { ... }\n});",
+    "vanilla": "chatkit.setOptions({\n  theme: presets.corporateLight.theme,\n  api: { ... }\n});"
+  }
+}

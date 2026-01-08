@@ -1,0 +1,190 @@
+{
+  "description": "ChatKit Card Widget Patterns",
+  "patterns": [
+    {
+      "name": "Basic Card",
+      "description": "Simple card with text content",
+      "widget": {
+        "type": "Card",
+        "children": [
+          { "type": "Title", "value": "Card Title" },
+          { "type": "Text", "value": "Card content goes here." }
+        ],
+        "size": "md",
+        "padding": 16
+      }
+    },
+    {
+      "name": "Confirmation Card",
+      "description": "Card with confirm and cancel actions",
+      "widget": {
+        "type": "Card",
+        "children": [
+          { "type": "Title", "value": "Confirm Action" },
+          { "type": "Text", "value": "Are you sure you want to proceed?" }
+        ],
+        "confirm": {
+          "label": "Confirm",
+          "action": { "type": "confirm", "payload": { "id": "123" } }
+        },
+        "cancel": {
+          "label": "Cancel",
+          "action": { "type": "cancel" }
+        }
+      }
+    },
+    {
+      "name": "Status Card",
+      "description": "Card with status indicator",
+      "widget": {
+        "type": "Card",
+        "children": [
+          { "type": "Title", "value": "Processing" },
+          { "type": "Text", "value": "Your request is being processed..." }
+        ],
+        "status": {
+          "text": "In Progress",
+          "icon": "spinner"
+        }
+      }
+    },
+    {
+      "name": "Profile Card",
+      "description": "User profile display card",
+      "widget": {
+        "type": "Card",
+        "children": [
+          {
+            "type": "Row",
+            "children": [
+              {
+                "type": "Image",
+                "src": "https://example.com/avatar.jpg",
+                "size": 64,
+                "radius": "full"
+              },
+              {
+                "type": "Col",
+                "children": [
+                  { "type": "Title", "value": "John Doe", "size": "lg" },
+                  { "type": "Caption", "value": "Software Engineer" },
+                  { "type": "Badge", "label": "Active", "color": "success" }
+                ],
+                "gap": 4
+              }
+            ],
+            "gap": 16,
+            "align": "center"
+          }
+        ],
+        "padding": 24
+      }
+    },
+    {
+      "name": "Notification Card",
+      "description": "Alert or notification card",
+      "widget": {
+        "type": "Card",
+        "children": [
+          {
+            "type": "Row",
+            "children": [
+              { "type": "Icon", "name": "info", "color": "#0066CC", "size": "lg" },
+              {
+                "type": "Col",
+                "children": [
+                  { "type": "Title", "value": "Information", "size": "md" },
+                  { "type": "Text", "value": "This is an informational message." }
+                ],
+                "gap": 4,
+                "flex": 1
+              }
+            ],
+            "gap": 12,
+            "align": "start"
+          }
+        ],
+        "background": { "light": "#E3F2FD", "dark": "#1E3A5F" },
+        "padding": 16
+      }
+    },
+    {
+      "name": "Stats Card",
+      "description": "Display metrics or statistics",
+      "widget": {
+        "type": "Card",
+        "children": [
+          { "type": "Caption", "value": "Total Users", "size": "sm" },
+          { "type": "Title", "value": "12,345", "size": "3xl", "weight": "bold" },
+          {
+            "type": "Row",
+            "children": [
+              { "type": "Icon", "name": "arrow-up", "color": "#22C55E", "size": "sm" },
+              { "type": "Text", "value": "+12.5%", "color": "#22C55E", "size": "sm" }
+            ],
+            "gap": 4,
+            "align": "center"
+          }
+        ],
+        "padding": 20
+      }
+    },
+    {
+      "name": "Action Card",
+      "description": "Card with action buttons",
+      "widget": {
+        "type": "Card",
+        "children": [
+          { "type": "Title", "value": "Quick Actions" },
+          { "type": "Divider", "spacing": 12 },
+          {
+            "type": "Row",
+            "children": [
+              {
+                "type": "Button",
+                "label": "View",
+                "variant": "outline",
+                "onClickAction": { "type": "view", "payload": {} }
+              },
+              {
+                "type": "Button",
+                "label": "Edit",
+                "variant": "soft",
+                "onClickAction": { "type": "edit", "payload": {} }
+              },
+              {
+                "type": "Button",
+                "label": "Delete",
+                "color": "danger",
+                "variant": "ghost",
+                "onClickAction": { "type": "delete", "payload": {} }
+              }
+            ],
+            "gap": 8
+          }
+        ],
+        "padding": 16
+      }
+    },
+    {
+      "name": "Collapsible Card",
+      "description": "Card that can be collapsed",
+      "widget": {
+        "type": "Card",
+        "children": [
+          { "type": "Title", "value": "Expandable Section" },
+          { "type": "Text", "value": "This content can be collapsed." },
+          {
+            "type": "Col",
+            "children": [
+              { "type": "Text", "value": "Additional details..." },
+              { "type": "Text", "value": "More information here." }
+            ],
+            "gap": 8
+          }
+        ],
+        "collapsed": true
+      }
+    }
+  ]
+}

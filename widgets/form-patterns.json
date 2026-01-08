@@ -1,0 +1,356 @@
+{
+  "description": "ChatKit Form Widget Patterns",
+  "patterns": [
+    {
+      "name": "Basic Form",
+      "description": "Simple form with text inputs",
+      "widget": {
+        "type": "Card",
+        "children": [
+          { "type": "Title", "value": "Contact Form" },
+          {
+            "type": "Form",
+            "onSubmitAction": { "type": "submit_form" },
+            "children": [
+              {
+                "type": "Col",
+                "children": [
+                  { "type": "Caption", "value": "Name" },
+                  {
+                    "type": "Text",
+                    "value": "",
+                    "editable": {
+                      "name": "name",
+                      "required": true,
+                      "placeholder": "Enter your name"
+                    }
+                  }
+                ],
+                "gap": 4
+              },
+              {
+                "type": "Col",
+                "children": [
+                  { "type": "Caption", "value": "Email" },
+                  {
+                    "type": "Text",
+                    "value": "",
+                    "editable": {
+                      "name": "email",
+                      "required": true,
+                      "placeholder": "Enter your email"
+                    }
+                  }
+                ],
+                "gap": 4
+              },
+              {
+                "type": "Button",
+                "label": "Submit",
+                "submit": true,
+                "block": true
+              }
+            ],
+            "gap": 16
+          }
+        ],
+        "padding": 20
+      }
+    },
+    {
+      "name": "Form with Select",
+      "description": "Form including dropdown select",
+      "widget": {
+        "type": "Card",
+        "children": [
+          { "type": "Title", "value": "Create Ticket" },
+          {
+            "type": "Form",
+            "onSubmitAction": { "type": "create_ticket" },
+            "children": [
+              {
+                "type": "Col",
+                "children": [
+                  { "type": "Caption", "value": "Title" },
+                  {
+                    "type": "Text",
+                    "value": "",
+                    "editable": {
+                      "name": "title",
+                      "required": true,
+                      "placeholder": "Ticket title"
+                    }
+                  }
+                ],
+                "gap": 4
+              },
+              {
+                "type": "Col",
+                "children": [
+                  { "type": "Caption", "value": "Priority" },
+                  {
+                    "type": "Select",
+                    "name": "priority",
+                    "placeholder": "Select priority",
+                    "options": [
+                      { "label": "Low", "value": "low" },
+                      { "label": "Medium", "value": "medium" },
+                      { "label": "High", "value": "high" },
+                      { "label": "Urgent", "value": "urgent" }
+                    ],
+                    "defaultValue": "medium"
+                  }
+                ],
+                "gap": 4
+              },
+              {
+                "type": "Col",
+                "children": [
+                  { "type": "Caption", "value": "Description" },
+                  {
+                    "type": "Text",
+                    "value": "",
+                    "editable": {
+                      "name": "description",
+                      "placeholder": "Describe the issue..."
+                    }
+                  }
+                ],
+                "gap": 4
+              },
+              {
+                "type": "Row",
+                "children": [
+                  { "type": "Spacer" },
+                  {
+                    "type": "Button",
+                    "label": "Create Ticket",
+                    "submit": true,
+                    "iconEnd": "arrow-right"
+                  }
+                ]
+              }
+            ],
+            "gap": 16
+          }
+        ],
+        "padding": 20
+      }
+    },
+    {
+      "name": "Form with Date Picker",
+      "description": "Form with date selection",
+      "widget": {
+        "type": "Card",
+        "children": [
+          { "type": "Title", "value": "Schedule Meeting" },
+          {
+            "type": "Form",
+            "onSubmitAction": { "type": "schedule_meeting" },
+            "children": [
+              {
+                "type": "Col",
+                "children": [
+                  { "type": "Caption", "value": "Meeting Title" },
+                  {
+                    "type": "Text",
+                    "value": "",
+                    "editable": {
+                      "name": "meeting_title",
+                      "required": true,
+                      "placeholder": "Enter meeting title"
+                    }
+                  }
+                ],
+                "gap": 4
+              },
+              {
+                "type": "Col",
+                "children": [
+                  { "type": "Caption", "value": "Date" },
+                  {
+                    "type": "DatePicker",
+                    "name": "meeting_date",
+                    "placeholder": "Select date"
+                  }
+                ],
+                "gap": 4
+              },
+              {
+                "type": "Col",
+                "children": [
+                  { "type": "Caption", "value": "Duration" },
+                  {
+                    "type": "Select",
+                    "name": "duration",
+                    "options": [
+                      { "label": "15 minutes", "value": "15" },
+                      { "label": "30 minutes", "value": "30" },
+                      { "label": "45 minutes", "value": "45" },
+                      { "label": "1 hour", "value": "60" }
+                    ],
+                    "defaultValue": "30"
+                  }
+                ],
+                "gap": 4
+              },
+              {
+                "type": "Button",
+                "label": "Schedule",
+                "submit": true,
+                "block": true
+              }
+            ],
+            "gap": 16
+          }
+        ],
+        "padding": 20
+      }
+    },
+    {
+      "name": "Edit Form",
+      "description": "Form for editing existing data",
+      "widget": {
+        "type": "Card",
+        "children": [
+          { "type": "Title", "value": "Edit Profile" },
+          {
+            "type": "Form",
+            "onSubmitAction": { "type": "update_profile", "payload": { "id": "user_123" } },
+            "children": [
+              {
+                "type": "Row",
+                "children": [
+                  {
+                    "type": "Col",
+                    "children": [
+                      { "type": "Caption", "value": "First Name" },
+                      {
+                        "type": "Text",
+                        "value": "John",
+                        "editable": { "name": "first_name", "required": true }
+                      }
+                    ],
+                    "gap": 4,
+                    "flex": 1
+                  },
+                  {
+                    "type": "Col",
+                    "children": [
+                      { "type": "Caption", "value": "Last Name" },
+                      {
+                        "type": "Text",
+                        "value": "Doe",
+                        "editable": { "name": "last_name", "required": true }
+                      }
+                    ],
+                    "gap": 4,
+                    "flex": 1
+                  }
+                ],
+                "gap": 16
+              },
+              {
+                "type": "Col",
+                "children": [
+                  { "type": "Caption", "value": "Email" },
+                  {
+                    "type": "Text",
+                    "value": "john@example.com",
+                    "editable": { "name": "email", "required": true }
+                  }
+                ],
+                "gap": 4
+              },
+              {
+                "type": "Col",
+                "children": [
+                  { "type": "Caption", "value": "Role" },
+                  {
+                    "type": "Select",
+                    "name": "role",
+                    "defaultValue": "developer",
+                    "options": [
+                      { "label": "Developer", "value": "developer" },
+                      { "label": "Designer", "value": "designer" },
+                      { "label": "Manager", "value": "manager" }
+                    ]
+                  }
+                ],
+                "gap": 4
+              },
+              {
+                "type": "Row",
+                "children": [
+                  {
+                    "type": "Button",
+                    "label": "Cancel",
+                    "variant": "outline",
+                    "onClickAction": { "type": "cancel_edit" }
+                  },
+                  { "type": "Spacer" },
+                  {
+                    "type": "Button",
+                    "label": "Save Changes",
+                    "submit": true
+                  }
+                ]
+              }
+            ],
+            "gap": 16
+          }
+        ],
+        "padding": 20
+      }
+    },
+    {
+      "name": "Card as Form",
+      "description": "Using Card with asForm for confirm action",
+      "widget": {
+        "type": "Card",
+        "asForm": true,
+        "children": [
+          { "type": "Title", "value": "Quick Feedback" },
+          {
+            "type": "Col",
+            "children": [
+              { "type": "Caption", "value": "Rating" },
+              {
+                "type": "Select",
+                "name": "rating",
+                "options": [
+                  { "label": "Excellent", "value": "5" },
+                  { "label": "Good", "value": "4" },
+                  { "label": "Average", "value": "3" },
+                  { "label": "Poor", "value": "2" },
+                  { "label": "Very Poor", "value": "1" }
+                ]
+              }
+            ],
+            "gap": 4
+          },
+          {
+            "type": "Col",
+            "children": [
+              { "type": "Caption", "value": "Comments" },
+              {
+                "type": "Text",
+                "value": "",
+                "editable": {
+                  "name": "comments",
+                  "placeholder": "Share your thoughts..."
+                }
+              }
+            ],
+            "gap": 4
+          }
+        ],
+        "confirm": {
+          "label": "Submit Feedback",
+          "action": { "type": "submit_feedback" }
+        },
+        "padding": 20
+      }
+    }
+  ]
+}
